@@ -1,0 +1,28 @@
+{
+  "name": "autotouch-action",
+  "version": "1.0.0",
+  "description": "Official GitHub Action for Autotouch AI — sync B2B leads and companies from GitHub Actions workflows.",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "autotouch",
+    "github-action",
+    "sales-engagement",
+    "outbound",
+    "crm",
+    "leads",
+    "b2b-sales"
+  ],
+  "author": "Autotouch AI",
+  "license": "MIT",
+  "homepage": "https://www.autotouch.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Autotouch-AI/autotouch-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

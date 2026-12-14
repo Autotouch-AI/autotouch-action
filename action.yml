@@ -1,0 +1,107 @@
+name: 'Autotouch AI Outbound Action'
+author: 'Autotouch AI'
+description: 'Sync B2B leads and companies to Autotouch AI from GitHub Actions workflows.'
+
+branding:
+  icon: 'send'
+  color: 'blue'
+
+inputs:
+  api_key:
+    description: 'Autotouch Developer API Key (store as a GitHub Actions secret).'
+    required: true
+  operation:
+    description: 'Operation to execute: auth_check, create_lead, upsert_lead, find_lead, create_company, or find_company.'
+    required: true
+  base_url:
+    description: 'Autotouch API base URL.'
+    required: false
+    default: 'https://app.autotouch.ai/api'
+  payload_json:
+    description: 'Optional JSON object of lead or company fields; individual field inputs override keys in payload_json.'
+    required: false
+  lead_id:
+    description: 'Exact Lead ID for find_lead (takes precedence over search).'
+    required: false
+  company_id:
+    description: 'Exact Company ID for find_company (takes precedence over search).'
+    required: false
+  search:
+    description: 'Search query (email, name, job title, company name, or domain) for find_lead or find_company.'
+    required: false
+  qualified_only:
+    description: 'Restrict find_company results to qualified companies (true or false).'
+    required: false
+    default: 'false'
+  fail_if_not_found:
+    description: 'Fail the workflow step if find_lead or find_company returns no matching record (true or false).'
+    required: false
+    default: 'false'
+  email:
+    description: 'Lead email address (required for upsert_lead; optional for create_lead and find_lead).'
+    required: false
+  first_name:
+    description: 'Lead first name.'
+    required: false
+  last_name:
+    description: 'Lead last name.'
+    required: false
+  title:
+    description: 'Lead job title.'
+    required: false
+  company_name:
+    description: 'Lead company name (for create_lead and upsert_lead).'
+    required: false
+  company_domain:
+    description: 'Lead company website domain (for create_lead and upsert_lead).'
+    required: false
+  phone_number:
+    description: 'Lead phone number.'
+    required: false
+  lead_status:
+    description: 'Lead status (new, qualified, contacting, converted, customer, unqualified, bad_data, nurture, do_not_contact).'
+    required: false
+  notes:
+    description: 'Lead notes.'
+    required: false
+  name:
+    description: 'Company name (for create_company; optional fallback query for find_company).'
+    required: false
+  domain:
+    description: 'Company website domain (for create_company; optional fallback query for find_company).'
+    required: false
+  industry:
+    description: 'Company industry (for create_company).'
+    required: false
+  employee_count:
+    description: 'Company employee count or size range, e.g. "50" or "11-50" (for create_company).'
+    required: false
+  phone:
+    description: 'Company phone number (for create_company).'
+    required: false
+  linkedin_url:
+    description: 'LinkedIn profile URL (lead) or LinkedIn company page URL (company).'
+    required: false
+  city:
+    description: 'City (lead or company).'
+    required: false
+  state:
+    description: 'State or region (lead or company).'
+    required: false
+  country:
+    description: 'Country (lead or company).'
+    required: false
+
+outputs:
+  id:
+    description: 'ID of the created, updated, or matched record (empty if not found).'
+  record_json:
+    description: 'Full JSON response object from Autotouch (or {} if not found).'
+  found:
+    description: 'Whether a matching record was found ("true" or "false"). For upsert_lead, "true" if an existing lead was updated and "false" if a new lead was created.'
+  operation:
+    description: 'The operation name executed by this step.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
