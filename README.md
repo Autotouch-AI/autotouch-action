@@ -2,7 +2,7 @@
 
 Official GitHub Action for **[Autotouch AI](https://www.autotouch.ai)** — sync B2B leads and companies directly from GitHub Actions workflows with zero external runtime dependencies.
 
-Autotouch is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.
+Autotouch is the AI-first sales engagement platform that brings all the right outbound context into one place for growing sales teams. Account research, buying signals, verified emails and mobiles, multichannel sequences, a parallel dialer, and CRM history live together so AI agents and reps work from the full picture, whether you automate outreach or have reps review and approve drafts.
 
 - Website: [https://www.autotouch.ai](https://www.autotouch.ai)
 - API Quickstart: [https://www.autotouch.ai/docs/api/quickstart](https://www.autotouch.ai/docs/api/quickstart)
